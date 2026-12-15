@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carnes al Por Mayor | Tocineta, Chorizo y Carne de Hamburguesa</title>
+<meta name="description" content="Tocineta y chorizo al por mayor. Arma tu pedido, elige cantidades, dirección y método de pago. Domicilio gratis desde 12 unidades.">
+<style>
+:root{--red:#b3121c;--red2:#8e0d15;--black:#0d0b0a;--card:#171311;--gold:#d9a94f;--cream:#fff3e0;--muted:#c7b7a3;--line:rgba(217,169,79,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(13,11,10,.94);backdrop-filter:blur(12px);border-bottom:2px solid var(--red)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.brand{font-weight:800;letter-spacing:.06em;color:var(--gold);font-size:24px;text-transform:uppercase}
+.brand span{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;font-family:Arial,sans-serif}
+.btn:hover{background:var(--red2)}
+.btn-gold{background:var(--gold);color:#1a0f0b}.btn-gold:hover{background:#e8bb63}
+.hero{padding:86px 0 74px;text-align:center;background:radial-gradient(circle at 50% 0%,#3a0a0e 0,var(--black) 65%);border-bottom:3px solid var(--gold)}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:18px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,6vw,66px);line-height:1.05;max-width:900px;margin:0 auto 18px}
+h1 em{font-style:normal;color:var(--gold);text-shadow:0 2px 0 #000}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto 26px;font-size:17px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:rgba(0,0,0,.25)}
+.howto{margin:22px auto 0;background:rgba(13,11,10,.72);border:1px solid var(--gold);border-radius:12px;padding:14px 20px;max-width:580px;animation:howtoGlow 2.6s ease-in-out infinite}
+@keyframes howtoGlow{0%,100%{border-color:rgba(217,169,79,.4);box-shadow:0 0 0 0 rgba(217,169,79,0)}50%{border-color:var(--gold);box-shadow:0 0 20px 2px rgba(217,169,79,.3)}}
+.howto strong{display:block;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-size:12px;margin-bottom:6px}
+.howto p{color:#ded2c0;font-size:14px;margin:0}
+@media(prefers-reduced-motion:reduce){.howto{animation:none}}
+section{padding:64px 0}
+.sec-head{text-align:center;margin-bottom:36px}
+.sec-head span{color:var(--gold);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.entregas-kicker{display:inline-block;font-size:19px!important;font-weight:800;letter-spacing:.16em;color:var(--gold);text-shadow:0 2px 0 #000,0 0 12px rgba(179,18,28,.7)}
+.catalogo-kicker{display:inline-block;font-size:23px!important;font-weight:800;letter-spacing:.16em;color:var(--gold);animation:catalogoGlow 2s ease-in-out infinite}
+@keyframes catalogoGlow{0%,100%{text-shadow:0 2px 0 #000,0 0 8px rgba(179,18,28,.55),0 0 16px rgba(179,18,28,.3)}50%{text-shadow:0 2px 0 #000,0 0 16px rgba(179,18,28,1),0 0 32px rgba(179,18,28,.7),2px 2px 0 rgba(179,18,28,.8)}}
+@media(prefers-reduced-motion:reduce){.catalogo-kicker{animation:none}}
+.sec-head h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,44px);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--red)}
+.card-img{height:250px;background:#0a0908;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:contain}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-family:Georgia,serif;font-size:22px;font-weight:400}
+.desc{color:var(--muted);font-size:13px}
+.desc b{color:var(--gold)}
+.price{font-size:29px;font-weight:800;color:var(--gold)}
+.price small{display:block;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.add{margin-top:auto;background:#080706;color:#fff;border:2px solid var(--red);border-radius:999px;padding:12px;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;font-family:Arial,sans-serif;box-shadow:0 0 0 4px rgba(179,18,28,.18),0 4px 14px rgba(179,18,28,.35)}
+.add:hover{background:#17100e;box-shadow:0 0 0 5px rgba(179,18,28,.3),0 6px 18px rgba(179,18,28,.5)}
+.video-section{padding:0 0 26px;background:var(--black)}
+.video-section video{display:block;width:100%;max-height:520px;object-fit:cover;background:#000;filter:brightness(.72) contrast(1.05)}
+.envio{background:linear-gradient(180deg,#2a070b,var(--black));border-top:3px solid var(--red);border-bottom:3px solid var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.step{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step .n{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.14em}
+.step h3{margin:8px 0 6px;font-size:18px}
+.step p{color:var(--muted);font-size:14px}
+.center{text-align:center;margin-top:30px}
+footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer b{color:var(--gold);font-size:18px;display:block;margin-top:6px}
+/* carrito */
+#cartbar{position:fixed;left:0;right:0;bottom:0;background:var(--gold);color:#111;display:none;align-items:center;justify-content:space-between;padding:12px 18px;z-index:40;font-family:Arial,sans-serif;font-weight:bold;box-shadow:0 -6px 24px rgba(0,0,0,.5)}
+#cartbar.show{display:flex}
+#cartbar button{background:#111;color:var(--gold);border:0;border-radius:999px;padding:10px 18px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer}
+#toTop{position:fixed;right:16px;bottom:80px;z-index:41;width:50px;height:50px;border-radius:50%;background:var(--gold);color:#111;border:2px solid var(--cream);font-size:22px;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.55)}
+#toTop.show{display:flex}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;z-index:50;align-items:flex-end;justify-content:center}
+#overlay.show{display:flex}
+.panel{background:var(--card);border:2px solid var(--gold);border-bottom:0;width:min(100%,560px);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:22px;font-family:Arial,sans-serif}
+.panel h2{font-family:Georgia,serif;font-weight:400;color:var(--gold);margin-bottom:14px}
+.cart-item{border-bottom:1px solid var(--line);padding:10px 0}
+.line{display:flex;align-items:center;gap:10px;font-size:14px}
+.line .name{flex:1}
+.line b{color:var(--gold);white-space:nowrap}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{background:var(--red);color:#fff;border:0;border-radius:6px;width:26px;height:26px;cursor:pointer;font-weight:bold}
+#total{color:var(--gold);font-size:24px;font-weight:800;text-align:right;margin:14px 0}
+.panel h3{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin:18px 0 8px}
+.panel input,.panel select{width:100%;background:#0d0b0a;border:1px solid var(--line);color:var(--cream);border-radius:8px;padding:11px;font-size:14px;margin-bottom:8px;font-family:Arial,sans-serif}
+.note{font-size:12px;color:var(--muted);margin:8px 0}
+#pay{width:100%;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px;font-weight:700;text-transform:uppercase;cursor:pointer;font-family:Arial,sans-serif}
+#pay:disabled{opacity:.45;cursor:not-allowed}
+#close{float:right;background:transparent;color:var(--gold);border:0;font-size:20px;cursor:pointer}
+#done{color:var(--gold);font-weight:bold;text-align:center;margin-top:10px}
+.big-note{margin:16px 0;padding:14px 16px;border:2px solid var(--gold);border-radius:12px;background:rgba(217,169,79,.09);text-align:center;animation:bigNote 2.2s ease-in-out infinite}
+.big-note b{display:block;color:var(--gold);font-size:21px;text-transform:uppercase;letter-spacing:.06em;line-height:1.2}
+.big-note span{display:block;color:var(--cream);font-size:13px;margin-top:5px}
+@keyframes bigNote{0%,100%{border-color:rgba(217,169,79,.5);box-shadow:0 0 0 0 rgba(217,169,79,0)}50%{border-color:var(--gold);box-shadow:0 0 20px 2px rgba(217,169,79,.35)}}
+@media(prefers-reduced-motion:reduce){.big-note{animation:none}}
+@media(max-width:640px){.hero{padding:62px 0 54px}.card-img{height:220px}.nav .btn{padding:10px 14px;font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Carnes <span>al por mayor</span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Tocineta · Chorizo · Carne de hamburguesa</div>
+    <h1>Carnes <em>al por mayor</em></h1>
+    <p>Producto fresco para tu negocio. Arma tu pedido, dinos dónde entregarlo y te lo llevamos.</p>
+    <div class="badges">
+      <span class="badge">Domicilio gratis desde 12 unidades</span>
+      <span class="badge">Pedidos por WhatsApp</span>
+      <span class="badge">Rutas de reparto propias</span>
+    </div>
+    <a class="btn btn-gold" href="#productos">Ver productos</a>
+    <div class="howto"><strong>Arma tu pedido</strong><p>Agrega productos al carrito, pon tu dirección y tus datos, elige efectivo o transferencia y confirma. Tu pedido se envía solo al final.</p></div>
+  </div>
+</section>
+
+<section id="productos">
+  <div class="wrap">
+    <div class="sec-head"><span class="catalogo-kicker">Nuestro catálogo</span><h2>Productos</h2></div>
+    <div class="grid">
+
+      <article class="card"><div class="card-img"><img src="assets/estandar.png" alt="Tocineta Entera Ahumada Cruda"></div><div class="card-body"><h3>Tocineta Entera Ahumada Cruda</h3><p class="desc"><b>Peso:</b> 950 g<br><b>Porciones:</b> 95 por empaque</p><div class="price"><small>Precio al por mayor</small>$16.500</div><button class="add" data-id="t-entera">+ Añadir al carrito</button></div></article>
+
+      <article class="card"><div class="card-img"><img src="assets/ahumada.png" alt="Tocineta en Recorte Ahumada"></div><div class="card-body"><h3>Tocineta en Recorte Ahumada</h3><p class="desc"><b>Peso:</b> 900 g<br><b>Porciones:</b> 100 por empaque (porción de 100 g)</p><div class="price"><small>Precio al por mayor</small>$12.700</div><button class="add" data-id="t-recorte">+ Añadir al carrito</button></div></article>
+
+      <article class="card"><div class="card-img"><img src="assets/chorizo-antioqueno.jpg" alt="Chorizo Antioqueño"></div><div class="card-body"><h3>Chorizo Antioqueño</h3><p class="desc"><b>Unidades:</b> 16 por paquete</p><div class="price"><small>Precio al por mayor</small>$12.000</div><button class="add" data-id="c-ant">+ Añadir al carrito</button></div></article>
+
+      <article class="card"><div class="card-img"><img src="assets/chorizo-antioqueno-premium.jpg" alt="Chorizo Antioqueño Premium"></div><div class="card-body"><h3>Chorizo Antioqueño Premium</h3><p class="desc"><b>Unidades:</b> 15 por paquete</p><div class="price"><small>Precio al por mayor</small>$16.500</div><button class="add" data-id="c-premium">+ Añadir al carrito</button></div></article>
+
+      <article class="card"><div class="card-img"><img src="assets/chorizo-santarrosano-10.jpg" alt="Chorizo Santarrosano"></div><div class="card-body"><h3>Chorizo Santarrosano</h3><p class="desc"><b>Unidades:</b> 10 por paquete<br><b>Peso:</b> 600 g aproximados</p><div class="price"><small>Precio al por mayor</small>$13.500</div><button class="add" data-id="c-santa10">+ Añadir al carrito</button></div></article>
+
+      <article class="card"><div class="card-img"><img src="assets/chorizo-santarrosano-9.jpg" alt="Chorizo Santarrosano"></div><div class="card-body"><h3>Chorizo Santarrosano</h3><p class="desc"><b>Unidades:</b> 9 por paquete<br><b>Peso:</b> 900 g aproximados</p><div class="price"><small>Precio al por mayor</small>$17.500</div><button class="add" data-id="c-santa9">+ Añadir al carrito</button></div></article>
+
+      <article class="card"><div class="card-img"><img src="assets/carne-hamburguesa.png" alt="Carne de Hamburguesa Cruda"></div><div class="card-body"><h3>Carne de Hamburguesa Cruda</h3><p class="desc"><b>Unidades:</b> 10 por paquete<br><b>Peso:</b> 90 g cada una</p><div class="price"><small>Precio al por mayor</small>$12.500</div><button class="add" data-id="c-hamb">+ Añadir al carrito</button></div></article>
+
+    </div>
+  </div>
+</section>
+
+<section class="video-section"><video src="assets/header-video.m4v" autoplay muted loop playsinline></video></section>
+
+<section class="envio">
+  <div class="wrap">
+    <div class="sec-head"><span class="entregas-kicker">Entregas</span><h2>Rutas de reparto</h2></div>
+    <p style="text-align:center;color:var(--muted);max-width:680px;margin:0 auto">Escríbenos y coordinamos la zona y el horario de entrega de tu pedido.</p>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Pedido mínimo</h3><p>A partir de <b style="color:var(--gold)">12 unidades</b> el domicilio es <b style="color:var(--gold)">sin costo</b>.</p></div>
+      <div class="step"><div class="n">02</div><h3>Coordinamos tu zona</h3><p>Nos escribes al WhatsApp y definimos la ruta y la hora de entrega.</p></div>
+      <div class="step"><div class="n">03</div><h3>Recibes tu pedido</h3><p>Te llevamos el pedido fresco directamente a tu negocio o domicilio.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Pedidos y domicilios al WhatsApp<b><svg viewBox="0 0 24 24" width="26" height="26" fill="#25D366" style="vertical-align:-5px;margin-right:10px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l4.9-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.4c.1-.1.1-.2.2-.4.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 2 .8 2.6.9 3.5.6.6-.2 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>313 756 7694</b></div></footer>
+
+<button id="toTop" aria-label="Volver al inicio">↑</button>
+<div id="cartbar"><span id="cartinfo">0 productos · $0</span><button id="opencart2">Ver carrito →</button></div>
+<div id="overlay"><div class="panel">
+  <button id="close">✕</button><h2>Tu pedido</h2>
+  <div id="lines"></div>
+  <div id="total">$0</div>
+  <h3>Datos de entrega</h3>
+  <input id="dir" placeholder="Dirección y barrio">
+  <input id="recibe" placeholder="Nombre de quien recibe">
+  <input id="tel" placeholder="Número telefónico">
+  <input id="local" placeholder="Nombre del local (opcional)">
+  <h3>Método de pago</h3>
+  <select id="pago"><option>Efectivo</option><option>Transferencia</option></select>
+  <div class="big-note"><b>🚚DOMICILIO GRATIS</b><span>Mínimo 12 paquetes para entrega sin costo</span></div>
+  <button id="pay">Confirmar y enviar pedido</button>
+  <div id="done" style="display:none">✅ Pedido enviado por WhatsApp. Te esperamos.</div>
+</div></div>
+
+<script>
+const P={
+ "c-ant":{"name":"Chorizo Antioqueño","price":12000,"u":"16 unidades"},
+ "c-premium":{"name":"Chorizo Antioqueño Premium","price":16500,"u":"15 unidades"},
+ "c-santa10":{"name":"Chorizo Santarrosano","price":13500,"u":"10 unidades · 600 g"},
+ "c-santa9":{"name":"Chorizo Santarrosano","price":17500,"u":"9 unidades · 900 g"},
+ "t-entera":{"name":"Tocineta Entera Ahumada Cruda","price":16500,"u":"950 g"},
+ "t-recorte":{"name":"Tocineta en Recorte Ahumada","price":12700,"u":"950 g"},
+ "c-hamb":{"name":"Carne de Hamburguesa Cruda","price":12500,"u":"10 x 90 g"}
+};
+let cart={};
+const money=n=>"$"+n.toLocaleString("es-CO");
+function paint(){
+ let c=0,t=0,lines="";
+ for(const id in cart){const q=cart[id],p=P[id];c+=q;t+=q*p.price;
+  lines+=`<div class="cart-item"><div class="line"><span class="name">${p.name}<br><small style="color:var(--muted)">${p.u}</small></span><span class="qty"><button data-act="minus" data-id="${id}">−</button><span>${q}</span><button data-act="plus" data-id="${id}">+</button></span><b>${money(q*p.price)}</b></div></div>`;}
+ document.getElementById("lines").innerHTML=lines||"<p class='note'>Aún no agregas productos.</p>";
+ document.getElementById("total").textContent=money(t);
+ document.getElementById("cartinfo").textContent=c+" producto"+(c===1?"":"s")+" · "+money(t);
+ document.getElementById("cartbar").classList.toggle("show",c>0);
+ document.getElementById("pay").disabled=c===0;
+}
+document.querySelectorAll(".add").forEach(b=>b.onclick=()=>{const id=b.dataset.id;cart[id]=(cart[id]||0)+1;paint();});
+document.getElementById("lines").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.id;if(b.dataset.act==="plus")cart[id]++;else{cart[id]--;if(cart[id]<=0)delete cart[id];}paint();};
+const ov=document.getElementById("overlay");
+document.getElementById("opencart2").onclick=()=>ov.classList.add("show");
+document.getElementById("close").onclick=()=>ov.classList.remove("show");
+ov.onclick=e=>{if(e.target===ov)ov.classList.remove("show");};
+document.getElementById("pay").onclick=()=>{
+ const dir=document.getElementById("dir").value.trim(),recibe=document.getElementById("recibe").value.trim(),tel=document.getElementById("tel").value.trim();
+ if(!dir||!recibe||!tel){alert("Completa dirección, nombre de quien recibe y teléfono.");return;}
+ let txt="*NUEVO PEDIDO — TOCINETA & CHORIZO*\n\n";
+ for(const id in cart){const p=P[id];txt+=`• ${p.name} (${p.u}) x${cart[id]} — ${money(cart[id]*p.price)}\n`;}
+ txt+="\n*TOTAL: "+money(Object.keys(cart).reduce((s,id)=>s+cart[id]*P[id].price,0))+"*\n\n";
+ txt+="*Entrega*\nDirección: "+dir+"\nRecibe: "+recibe+"\nTeléfono: "+tel+"\nLocal: "+(document.getElementById("local").value.trim()||"—")+"\n\n";
+ txt+="*Pago:* "+document.getElementById("pago").value+"\nFecha: "+new Date().toLocaleString("es-CO");
+ window.open("https://wa.me/573137567694?text="+encodeURIComponent(txt),"_blank");
+ document.getElementById("done").style.display="block";
+};
+const toTop=document.getElementById("toTop");
+window.addEventListener("scroll",()=>toTop.classList.toggle("show",window.scrollY>500));
+toTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+paint();
+</script>
+</body>
+</html>
